@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Despierta tu ser interior</title>
+<meta name="claude:search" content="Página de un reto en audio de 7 días, Despierta tu ser interior, de Mujer Expansiva. Presenta el recorrido día a día, los cuatro patrones de abandono en los vínculos, qué incluye y preguntas frecuentes, y tiene un formulario para apuntarse a la lista de espera. Estética de carta elegante: fondo ciruela, letras crema y detalles en rosa dorado.">
+<meta name="description" content="Reto en audio de 7 días para dejar de abandonarte en tus vínculos y reconectar con tu ser interior. Apúntate a la lista de espera. Con Carolina, Mujer Expansiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* VOICE: íntima, elegante, sin prisa
+   IDEA: una carta enmarcada con filete fino, como el feed de Mujer Expansiva
+   PICTURE: la portada enmarcada con el nombre grande
+   COLOUR and TYPE: ciruela, crema y rosa dorado; Cormorant Garamond + Jost
+   LAYOUT: una sola columna de carta, la lista de espera como cierre */
+:root {
+  --ciruela: #3d1529; --ciruela-hondo: #2c0e1d; --ciruela-claro: #4e1d36;
+  --crema: #f3e6d8; --crema-suave: #d9c4b4; --rosa-oro: #d9a38f;
+  --linea: rgba(217, 163, 143, 0.38); --error: #f0a8a0;
+  --display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --texto: "Jost", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--ciruela); color: var(--crema);
+  font-family: var(--texto); font-weight: 300; font-size: 1.0625rem; line-height: 1.7;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: clip;
+}
+img { max-width: 100%; }
+.pagina { max-width: 680px; margin: 0 auto; padding-block: 2rem 3rem; display: grid; gap: 4.5rem; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; margin: 0; line-height: 1.1; }
+h2 { font-size: clamp(2rem, 6vw, 2.6rem); }
+p { margin: 0; }
+.eti { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--rosa-oro); font-weight: 400; }
+.bloque { display: grid; gap: 1.4rem; }
+.centro { text-align: center; }
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  background: var(--rosa-oro); color: var(--ciruela-hondo); border: 0; cursor: pointer;
+  font-family: var(--texto); font-weight: 500; font-size: 1rem; letter-spacing: 0.04em;
+  padding: 0.9rem 2rem; text-decoration: none; border-radius: 999px;
+  transition: transform .2s ease, background .2s ease; justify-self: center;
+}
+.boton:hover { background: var(--crema); transform: translateY(-1px); }
+.boton:focus-visible { outline: 2px solid var(--crema); outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main class="pagina">
+
+  <style>
+  .portada { border: 1px solid var(--linea); padding: clamp(2rem, 7vw, 3.5rem) clamp(1.25rem, 6vw, 3rem); display: grid; gap: 1.5rem; text-align: center; position: relative; }
+  .portada::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(217,163,143,0.16); pointer-events: none; }
+  .firma { font-family: var(--display); font-size: 1rem; letter-spacing: 0.05em; }
+  .firma b { font-family: var(--texto); font-weight: 400; letter-spacing: 0.3em; font-size: 0.72rem; margin-left: 0.3em; }
+  .portada h1 { font-size: clamp(2.9rem, 12vw, 4.8rem); font-weight: 400; line-height: 1.02; }
+  .portada h1 i { color: var(--rosa-oro); display: block; }
+  .portada .sub { font-family: var(--display); font-size: clamp(1.3rem, 4.5vw, 1.6rem); line-height: 1.35; max-width: 30ch; margin: 0 auto; }
+  .datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.2rem; font-size: 0.9rem; color: var(--crema-suave); }
+  .datos span + span::before { content: "·"; margin-right: 1.2rem; color: var(--rosa-oro); }
+  .nota-mini { font-size: 0.9rem; color: var(--crema-suave); }
+  </style>
+  <header class="portada">
+    <p class="firma">Mujer <b>EXPANSIVA</b></p>
+    <p class="eti">Reto en audio de 7 días</p>
+    <h1>Despierta <i>tu ser interior</i></h1>
+    <p class="sub">Siete días para dejar de abandonarte en tus vínculos</p>
+    <p class="datos"><span>1 audio al día</span><span>10–15 minutos</span><span>Diario incluido</span></p>
+    <a class="boton" href="#lista">Quiero mi plaza</a>
+    <p class="nota-mini">Plazas muy pronto. Apúntate a la lista de espera y entra antes que nadie.</p>
+  </header>
+
+  <style>
+  .espejo { list-style: none; padding: 0; margin: 0; display: grid; }
+  .espejo li { padding: 1.1rem 0; border-top: 1px solid var(--linea); font-family: var(--display); font-size: 1.35rem; line-height: 1.35; }
+  .espejo li:last-child { border-bottom: 1px solid var(--linea); }
+  .giro { font-family: var(--display); font-size: clamp(1.6rem, 5.5vw, 2.1rem); line-height: 1.3; text-align: center; padding: 1rem 0; }
+  .giro span { color: var(--rosa-oro); font-style: italic; }
+  </style>
+  <section class="bloque" aria-labelledby="t-espejo">
+    <p class="eti">¿Te pasa esto?</p>
+    <h2 id="t-espejo">Te das cuenta. Y aun así, lo repites.</h2>
+    <ul class="espejo">
+      <li>Dices que sí cuando quieres decir que no, y luego te sientes agotada.</li>
+      <li>Pasas horas pendiente del móvil esperando una respuesta.</li>
+      <li>Te adaptas tanto a los demás que ya no sabes qué quieres tú.</li>
+      <li>Conoces tu patrón de memoria, pero vuelves a caer en él.</li>
+    </ul>
+    <p class="giro">No te falta conciencia.<br><span>Te falta un camino entre darte cuenta y cambiar.</span></p>
+  </section>
+
+  <style>
+  .dias { list-style: none; padding: 0; margin: 0; display: grid; }
+  .dias li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--linea); }
+  .dias li:last-child { border-bottom: 1px solid var(--linea); }
+  .dias .n { font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--rosa-oro); font-variant-numeric: lining-nums; }
+  .dias h3 { font-size: 1.4rem; margin-bottom: 0.2rem; }
+  .dias p { font-size: 0.95rem; color: var(--crema-suave); }
+  .dias .cierre { background: var(--ciruela-claro); margin-inline: -1rem; padding-inline: 1rem; }
+  </style>
+  <section class="bloque" aria-labelledby="t-como">
+    <p class="eti">Cómo funciona</p>
+    <h2 id="t-como">Un audio nuevo cada mañana, durante 7 días</h2>
+    <p>En cada audio te guío con mi voz por un tema, un ejercicio corto y unos minutos de integración con música binaural. Al terminar, escribes una sola pregunta en tu diario. Nada más. Cabe en tu día, aunque tu día esté lleno.</p>
+    <ol class="dias">
+      <li><span class="n">1</span><div><h3>Dónde me fui</h3><p>Recorres tu semana y detectas los momentos en que te dejaste.</p></div></li>
+      <li><span class="n">2</span><div><h3>Lo que mi cuerpo sabe</h3><p>Reconoces la señal que te da tu cuerpo y aprendes una respiración para regularte.</p></div></li>
+      <li><span class="n">3</span><div><h3>El sí que era un no</h3><p>Miras los sí que diste por miedo a perder algo.</p></div></li>
+      <li><span class="n">4</span><div><h3>Lo que espero del otro</h3><p>Nombras lo que esperas recibir y todavía no te das.</p></div></li>
+      <li><span class="n">5</span><div><h3>La voz que me juzga</h3><p>Escuchas a la voz que te frena y descubres de qué intenta protegerte.</p></div></li>
+      <li><span class="n">6</span><div><h3>Un pequeño acto de regreso</h3><p>Eliges un gesto concreto en el que te pones de tu lado.</p></div></li>
+      <li class="cierre"><span class="n">7</span><div><h3>Mi patrón principal</h3><p>Le pones nombre a tu forma de abandonarte y decides tu siguiente paso.</p></div></li>
+    </ol>
+  </section>
+
+  <style>
+  .patrones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--linea); border: 1px solid var(--linea); }
+  .patrones div { background: var(--ciruela); padding: 1.3rem 1.1rem; display: grid; gap: 0.4rem; align-content: start; }
+  .patrones h3 { font-size: 1.5rem; font-style: italic; color: var(--rosa-oro); font-weight: 400; }
+  .patrones p { font-size: 0.92rem; color: var(--crema-suave); line-height: 1.55; }
+  @media (max-width: 460px) { .patrones { grid-template-columns: 1fr; } }
+  </style>
+  <section class="bloque" aria-labelledby="t-patrones">
+    <p class="eti">El día 7 descubres</p>
+    <h2 id="t-patrones">Cuál de estos cuatro patrones es el tuyo</h2>
+    <div class="patrones">
+      <div><h3>Complacer</h3><p>Dices que sí para no perder el cariño o la aprobación.</p></div>
+      <div><h3>Esperar</h3><p>Tu bienestar depende de si el otro escribe, llama o aparece.</p></div>
+      <div><h3>Adaptarte</h3><p>Te moldeas a lo que el otro quiere hasta no saber qué quieres tú.</p></div>
+      <div><h3>Sostener</h3><p>Cargas con todo y con todos, y tus necesidades van al final.</p></div>
+    </div>
+    <p>Lo que no se nombra se repite. Cuando lo nombras, empieza a perder fuerza.</p>
+  </section>
+
+  <style>
+  .incluye { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
+  .incluye li { display: grid; grid-template-columns: 1.2rem 1fr; gap: 0.8rem; }
+  .incluye li::before { content: ""; width: 7px; height: 7px; border: 1px solid var(--rosa-oro); transform: rotate(45deg); margin-top: 0.7em; justify-self: center; }
+  .honesta { border-left: 1px solid var(--rosa-oro); padding-left: 1.4rem; display: grid; gap: 0.8rem; }
+  .honesta p:first-child { font-family: var(--display); font-size: 1.35rem; line-height: 1.4; color: var(--crema-suave); }
+  .honesta p:last-child { font-family: var(--display); font-size: 1.5rem; line-height: 1.4; }
+  .quien { display: grid; gap: 1.2rem; }
+  .quien .cita { font-family: var(--display); font-style: italic; font-size: 1.35rem; color: var(--rosa-oro); line-height: 1.4; }
+  </style>
+  <section class="bloque" aria-labelledby="t-incluye">
+    <p class="eti">Qué incluye</p>
+    <h2 id="t-incluye">Todo lo que recibes</h2>
+    <ul class="incluye">
+      <li>Un audio de bienvenida y 7 audios guiados de 10 a 15 minutos, con mi voz.</li>
+      <li>Música binaural de integración en cada audio.</li>
+      <li>Diario de reflexión descargable en PDF, una página por día.</li>
+      <li>Una práctica de regulación que puedes usar siempre que la necesites.</li>
+      <li>Acceso desde el móvil o el ordenador.</li>
+    </ul>
+  </section>
+
+  <section class="honesta" aria-label="Lo que te prometo">
+    <p>No te voy a prometer que en 7 días sanes tu forma de vincularte.</p>
+    <p>Te prometo que vas a empezar a ver dónde te abandonas. Y eso es lo que permite dejar de repetirlo.</p>
+  </section>
+
+  <section class="quien" aria-labelledby="t-quien">
+    <p class="eti">Quién te acompaña</p>
+    <h2 id="t-quien">Soy Carolina</h2>
+    <p>Terapeuta emocional y creadora de Mujer Expansiva. Acompaño a mujeres que se perdieron en sus vínculos a reconectar con su ser interior y a desmontar las creencias invisibles que dirigen su vida, su atracción y sus relaciones.</p>
+    <p class="cita">Creé este reto porque yo también me perdí en una relación. Y volver a mí empezó por algo muy pequeño: darme cuenta de dónde me dejaba.</p>
+  </section>
+
+  <style>
+  .lista { border: 1px solid var(--linea); padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 5vw, 2.5rem); display: grid; gap: 1.4rem; background: var(--ciruela-hondo); scroll-margin-top: 1rem; }
+  .lista > .cab { display: grid; gap: 0.9rem; text-align: center; }
+  .ventajas { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; font-size: 0.97rem; color: var(--crema-suave); }
+  .ventajas li::before { content: "✦"; color: var(--rosa-oro); margin-right: 0.6rem; font-size: 0.8em; }
+  .precio { font-family: var(--display); font-size: 1.35rem; }
+  .precio s { color: var(--crema-suave); font-size: 0.9em; }
+  form { display: grid; gap: 1.1rem; }
+  .campo { display: grid; gap: 0.35rem; }
+  label { font-size: 0.92rem; color: var(--crema); }
+  label small { color: var(--crema-suave); font-size: 0.85rem; }
+  input[type=text], input[type=email], input[type=tel], select {
+    width: 100%; min-height: 48px; font: inherit; font-size: 16px; font-weight: 400;
+    background: var(--ciruela); color: var(--crema); border: 1px solid var(--linea); border-radius: 10px; padding: 0.7rem 0.9rem;
+  }
+  input::placeholder { color: rgba(217,196,180,0.6); }
+  input:focus-visible, select:focus-visible { outline: 2px solid var(--rosa-oro); outline-offset: 1px; border-color: var(--rosa-oro); }
+  .acepto { display: grid; grid-template-columns: 24px 1fr; gap: 0.7rem; align-items: start; font-size: 0.9rem; color: var(--crema-suave); }
+  .acepto input { width: 22px; height: 22px; margin: 0.15rem 0 0; accent-color: var(--rosa-oro); }
+  .oculto { position: absolute; left: -9999px; }
+  .legal { font-size: 0.8rem; color: var(--crema-suave); line-height: 1.55; }
+  .estado { font-size: 0.95rem; text-align: center; }
+  .estado.mal { color: var(--error); }
+  .gracias { text-align: center; display: grid; gap: 0.8rem; padding: 1rem 0; }
+  .gracias h3 { font-size: 2rem; color: var(--rosa-oro); font-weight: 400; font-style: italic; }
+  </style>
+  <section class="lista" id="lista" aria-labelledby="t-lista">
+    <div class="cab">
+      <p class="eti">Lista de espera</p>
+      <h2 id="t-lista">Reserva tu lugar en Despierta tu ser interior</h2>
+      <p class="precio">Precio de lanzamiento para la lista: 12 € <s>17 €</s></p>
+    </div>
+    <ul class="ventajas">
+      <li>Te aviso por correo antes que a nadie cuando abra las plazas.</li>
+      <li>Accedes al precio de lanzamiento.</li>
+      <li>Recibes mientras tanto reflexiones y ejercicios cortos de Mujer Expansiva.</li>
+    </ul>
+
+    <form id="form-lista" name="lista-espera" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="lista-espera">
+      <p class="oculto"><label>No rellenes este campo <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="campo">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required placeholder="Cómo quieres que te llame">
+      </div>
+      <div class="campo">
+        <label for="f-email">Tu correo</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com">
+      </div>
+      <div class="campo">
+        <label for="f-whatsapp">WhatsApp <small>(opcional)</small></label>
+        <input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+34 600 000 000">
+      </div>
+      <div class="campo">
+        <label for="f-patron">¿Con qué patrón te identificas más? <small>(opcional)</small></label>
+        <select id="f-patron" name="patron">
+          <option value="">Aún no lo sé</option>
+          <option>Complacer</option>
+          <option>Esperar</option>
+          <option>Adaptarme</option>
+          <option>Sostener</option>
+        </select>
+      </div>
+      <label class="acepto" for="f-acepto">
+        <input id="f-acepto" name="acepto" type="checkbox" value="si" required>
+        <span>Acepto recibir correos de Carolina · Mujer Expansiva sobre el reto y su contenido.</span>
+      </label>
+      <button class="boton" type="submit" id="f-enviar">Apuntarme a la lista</button>
+      <p class="estado" id="estado" role="status" aria-live="polite"></p>
+      <p class="legal">Responsable de tus datos: Carolina, Mujer Expansiva. Los uso solo para avisarte del lanzamiento y enviarte contenido de la marca. No los comparto con nadie. Puedes darte de baja cuando quieras desde cualquier correo o pedirme acceso o borrado respondiendo a uno de ellos.</p>
+    </form>
+
+    <div class="gracias" id="gracias" hidden>
+      <h3>Ya estás en la lista</h3>
+      <p>Gracias por elegirte. En cuanto abra las plazas te escribo a tu correo, antes que a nadie.</p>
+    </div>
+  </section>
+
+  <style>
+  .faq { display: grid; }
+  .faq details { border-top: 1px solid var(--linea); }
+  .faq details:last-child { border-bottom: 1px solid var(--linea); }
+  .faq summary { cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; position: relative; font-family: var(--display); font-size: 1.3rem; line-height: 1.3; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 0.2rem; top: 1rem; color: var(--rosa-oro); font-family: var(--texto); font-weight: 300; font-size: 1.4rem; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq summary:focus-visible { outline: 1px solid var(--rosa-oro); outline-offset: 2px; }
+  .faq details p { padding-bottom: 1.2rem; color: var(--crema-suave); font-size: 0.97rem; }
+  .pie { display: grid; gap: 1rem; text-align: center; font-size: 0.85rem; color: var(--crema-suave); border-top: 1px solid var(--linea); padding-top: 2rem; }
+  .pie a { color: var(--rosa-oro); }
+  </style>
+  <section class="bloque" aria-labelledby="t-faq">
+    <p class="eti">Preguntas frecuentes</p>
+    <h2 id="t-faq">Antes de apuntarte</h2>
+    <div class="faq">
+      <details><summary>¿Cuándo empieza el reto?</summary><p>Las plazas se abren muy pronto. Si estás en la lista de espera, te aviso por correo antes que a nadie, con el precio de lanzamiento.</p></details>
+      <details><summary>¿Apuntarme me compromete a comprar?</summary><p>No. Estar en la lista solo significa que te aviso primero. Decides tú, a tu ritmo.</p></details>
+      <details><summary>¿Cómo recibiré los audios?</summary><p>Cuando compres, tendrás acceso a tu área de alumna. Ese mismo día se abren la bienvenida y el día 1, y cada día siguiente se abre un audio nuevo solo.</p></details>
+      <details><summary>¿Y si un día no puedo escucharlo?</summary><p>No pasa nada. Los audios se quedan en tu área. Retomas cuando puedas, sin castigarte. Esto no es una carrera.</p></details>
+      <details><summary>¿Qué es la música binaural?</summary><p>Es un sonido que envía una frecuencia ligeramente distinta a cada oído y te acompaña a un estado de calma y presencia. Escúchalo con auriculares y nunca mientras conduces.</p></details>
+      <details><summary>¿Necesito experiencia previa?</summary><p>No. El reto está pensado para empezar desde donde estás, hayas hecho terapia antes o no.</p></details>
+    </div>
+  </section>
+
+  <div class="centro"><a class="boton" href="#lista">Quiero mi plaza</a></div>
+
+  <footer class="pie">
+    <p class="firma">Mujer <b>EXPANSIVA</b></p>
+    <p>Este reto es un recurso de autoconocimiento y no sustituye un acompañamiento terapéutico. Si estás atravesando una crisis, busca apoyo profesional.</p>
+    <p><a href="https://www.instagram.com/carolinaariel.coach/" target="_blank" rel="noopener">@carolinaariel.coach</a></p>
+  </footer>
+
+</main>
+
+<script>
+{
+  const form = document.getElementById('form-lista');
+  const estado = document.getElementById('estado');
+  const gracias = document.getElementById('gracias');
+  const boton = document.getElementById('f-enviar');
+  const enTuWeb = !location.hostname.includes('claude');
+
+  const aviso = (texto, mal) => { estado.textContent = texto; estado.classList.toggle('mal', !!mal); };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nombre = form.nombre.value.trim();
+    const email = form.email.value.trim();
+    if (!nombre) { aviso('Escribe tu nombre para apuntarte.', true); form.nombre.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { aviso('Revisa tu correo: parece que falta algo.', true); form.email.focus(); return; }
+    if (!form.acepto.checked) { aviso('Marca la casilla para poder escribirte.', true); form.acepto.focus(); return; }
+
+    if (!enTuWeb) {
+      aviso('Esto es la vista previa. En tu web publicada, el formulario guarda la solicitud en tu panel de Netlify.', false);
+      return;
+    }
+
+    boton.disabled = true;
+    aviso('Enviando…', false);
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then((r) => {
+      if (!r.ok) throw new Error('fallo');
+      form.hidden = true;
+      gracias.hidden = false;
+      gracias.scrollIntoView({ block: 'center' });
+    }).catch(() => {
+      boton.disabled = false;
+      aviso('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.', true);
+    });
+  });
+}
+</script>
+</body>
+</html>
