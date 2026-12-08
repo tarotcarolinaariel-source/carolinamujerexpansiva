@@ -196,8 +196,32 @@ p { margin: 0; }
   .legal { font-size: 0.8rem; color: var(--crema-suave); line-height: 1.55; }
   .estado { font-size: 0.95rem; text-align: center; }
   .estado.mal { color: var(--error); }
-  .gracias { text-align: center; display: grid; gap: 0.8rem; padding: 1rem 0; }
+  .gracias { text-align: center; display: grid; gap: 0.8rem; padding: 1.4rem 1rem; border: 1px solid var(--rosa-oro); background: var(--ciruela); }
+  .gracias .sello { font-size: 1.6rem; color: var(--rosa-oro); line-height: 1; }
   .gracias h3 { font-size: 2rem; color: var(--rosa-oro); font-weight: 400; font-style: italic; }
+  .gracias p { color: var(--crema-suave); }
+  .enlace-texto { background: none; border: 0; color: var(--rosa-oro); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; justify-self: center; padding: 0.5rem; min-height: 44px; }
+  .cartel {
+    position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+    padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: rgba(28, 8, 18, 0.8); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  .cartel[hidden] { display: none; }
+  .cartel-caja {
+    position: relative; width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto;
+    background: var(--ciruela); border: 1px solid var(--rosa-oro);
+    padding: 2.6rem 1.6rem 2rem; text-align: center; display: grid; gap: 1.1rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); animation: aparece 0.45s ease-out;
+  }
+  .cartel-caja::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(217, 163, 143, 0.25); pointer-events: none; }
+  .cartel .sello { font-size: 2.2rem; color: var(--rosa-oro); line-height: 1; }
+  .cartel h3 { font-size: clamp(2rem, 8vw, 2.6rem); font-weight: 400; line-height: 1.1; }
+  .cartel h3 i { color: var(--rosa-oro); display: block; }
+  .cartel p { color: var(--crema-suave); font-size: 1rem; }
+  .cartel .nota { font-size: 0.88rem; border-top: 1px solid var(--linea); padding-top: 1rem; }
+  .cartel .acciones { display: grid; gap: 0.4rem; justify-items: center; }
+  .cartel .acciones a { color: var(--rosa-oro); font-size: 0.92rem; padding: 0.5rem; }
+  @keyframes aparece { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
   </style>
   <section class="lista" id="lista" aria-labelledby="t-lista">
     <div class="cab">
@@ -246,10 +270,25 @@ p { margin: 0; }
     </form>
 
     <div class="gracias" id="gracias" hidden>
+      <p class="sello" aria-hidden="true">✦</p>
       <h3>Ya estás en la lista</h3>
       <p>Gracias por elegirte. En cuanto abra las plazas te escribo a tu correo, antes que a nadie.</p>
+      <button class="enlace-texto" type="button" id="otro-correo">Apuntar otro correo</button>
     </div>
   </section>
+
+  <div class="cartel" id="cartel" role="dialog" aria-modal="true" aria-labelledby="cartel-titulo" hidden>
+    <div class="cartel-caja">
+      <p class="sello" aria-hidden="true">✦</p>
+      <h3 id="cartel-titulo">Ya estás en la lista<span id="cartel-coma"></span><i id="cartel-nombre"></i></h3>
+      <p>Gracias por elegirte. Cuando abra las plazas de <strong>Despierta tu ser interior</strong>, te escribiré a <strong id="cartel-email"></strong> antes que a nadie, con el precio de lanzamiento.</p>
+      <p class="nota">Para que mis correos no se pierdan: cuando te llegue el primero, si cae en Promociones o Spam, muévelo a tu bandeja principal.</p>
+      <div class="acciones">
+        <button class="boton" type="button" id="cartel-cerrar">Seguir leyendo</button>
+        <a href="https://www.instagram.com/carolinaariel.coach/" target="_blank" rel="noopener">Volver a Instagram</a>
+      </div>
+    </div>
+  </div>
 
   <style>
   .faq { display: grid; }
@@ -294,8 +333,38 @@ p { margin: 0; }
   const gracias = document.getElementById('gracias');
   const boton = document.getElementById('f-enviar');
   const enTuWeb = !location.hostname.includes('claude');
+  const cartel = document.getElementById('cartel');
+  const cerrar = document.getElementById('cartel-cerrar');
+  const CLAVE = 'despierta-lista-espera';
 
   const aviso = (texto, mal) => { estado.textContent = texto; estado.classList.toggle('mal', !!mal); };
+
+  const mostrarApuntada = () => { form.hidden = true; gracias.hidden = false; };
+
+  const abrirCartel = (nombre, email) => {
+    document.getElementById('cartel-coma').textContent = nombre ? ',' : '';
+    document.getElementById('cartel-nombre').textContent = nombre;
+    document.getElementById('cartel-email').textContent = email || 'tu correo';
+    cartel.hidden = false;
+    document.body.style.overflow = 'hidden';
+    cerrar.focus();
+  };
+  const cerrarCartel = () => {
+    cartel.hidden = true;
+    document.body.style.overflow = '';
+    gracias.scrollIntoView({ block: 'center' });
+  };
+  cerrar.addEventListener('click', cerrarCartel);
+  cartel.addEventListener('click', (e) => { if (e.target === cartel) cerrarCartel(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cartel.hidden) cerrarCartel(); });
+
+  document.getElementById('otro-correo').addEventListener('click', () => {
+    gracias.hidden = true; form.hidden = false; form.reset(); boton.disabled = false; aviso('', false);
+    try { localStorage.removeItem(CLAVE); } catch (err) {}
+    form.nombre.focus();
+  });
+
+  try { if (localStorage.getItem(CLAVE)) mostrarApuntada(); } catch (err) {}
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -306,24 +375,31 @@ p { margin: 0; }
     if (!form.acepto.checked) { aviso('Marca la casilla para poder escribirte.', true); form.acepto.focus(); return; }
 
     if (!enTuWeb) {
-      aviso('Esto es la vista previa. En tu web publicada, el formulario guarda la solicitud en tu panel de Netlify.', false);
+      aviso('Vista previa: en tu web publicada, el formulario guarda la solicitud en Netlify. Así se verá el cartel:', false);
+      abrirCartel(nombre, email);
       return;
     }
 
     boton.disabled = true;
     aviso('Enviando…', false);
+    const corte = new AbortController();
+    const reloj = setTimeout(() => corte.abort(), 15000);
     fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(form)).toString()
+      body: new URLSearchParams(new FormData(form)).toString(),
+      signal: corte.signal
     }).then((r) => {
+      clearTimeout(reloj);
       if (!r.ok) throw new Error('fallo');
-      form.hidden = true;
-      gracias.hidden = false;
-      gracias.scrollIntoView({ block: 'center' });
+      aviso('', false);
+      mostrarApuntada();
+      try { localStorage.setItem(CLAVE, '1'); } catch (err) {}
+      abrirCartel(nombre, email);
     }).catch(() => {
+      clearTimeout(reloj);
       boton.disabled = false;
-      aviso('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.', true);
+      aviso('No se pudo guardar tu solicitud. Espera un momento e inténtalo de nuevo.', true);
     });
   });
 }
