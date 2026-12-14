@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Despierta tu ser interior</title>
-<meta name="claude:search" content="Página de un reto en audio de 7 días, Despierta tu ser interior, de Mujer Expansiva. Presenta el recorrido día a día, los cuatro patrones de abandono en los vínculos, qué incluye y preguntas frecuentes, y tiene un formulario para apuntarse a la lista de espera. Estética de carta elegante: fondo ciruela, letras crema y detalles en rosa dorado.">
-<meta name="description" content="Reto en audio de 7 días para dejar de abandonarte en tus vínculos y reconectar con tu ser interior. Apúntate a la lista de espera. Con Carolina, Mujer Expansiva.">
+<meta name="claude:search" content="Página de un reto en audio de 7 días, Despierta tu ser interior, de Mujer Expansiva. Presenta el recorrido día a día, los cuatro patrones de abandono en los vínculos, qué incluye y preguntas frecuentes, con un botón para reservar plaza en la preventa y un formulario de lista de espera. Estética de carta elegante: fondo ciruela, letras crema y detalles en rosa dorado.">
+<meta name="description" content="Reto en audio de 7 días para dejar de abandonarte en tus vínculos y reconectar con tu ser interior. Preventa abierta: empieza el 7 de enero. Con Carolina, Mujer Expansiva.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
@@ -73,8 +73,8 @@ p { margin: 0; }
     <h1>Despierta <i>tu ser interior</i></h1>
     <p class="sub">Siete días para dejar de abandonarte en tus vínculos</p>
     <p class="datos"><span>1 audio al día</span><span>10–15 minutos</span><span>Diario incluido</span></p>
-    <a class="boton" href="#lista">Quiero mi plaza</a>
-    <p class="nota-mini">Plazas muy pronto. Apúntate a la lista de espera y entra antes que nadie.</p>
+    <a class="boton" href="#comprar">Quiero mi plaza</a>
+    <p class="nota-mini">Preventa abierta · El reto empieza el 7 de enero</p>
   </header>
 
   <style>
@@ -174,6 +174,21 @@ p { margin: 0; }
   </section>
 
   <style>
+  .compra { border: 1px solid var(--rosa-oro); padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 5vw, 2.5rem); display: grid; gap: 1.3rem; text-align: center; background: var(--ciruela-hondo); scroll-margin-top: 1rem; }
+  .compra .inicio { font-family: var(--display); font-size: clamp(1.5rem, 5vw, 1.9rem); line-height: 1.3; }
+  .compra .inicio b { color: var(--rosa-oro); font-weight: 500; }
+  .compra .seguro { font-size: 0.88rem; color: var(--crema-suave); }
+  </style>
+  <section class="compra" id="comprar" aria-labelledby="t-compra">
+    <p class="eti">Preventa abierta</p>
+    <h2 id="t-compra">Reserva tu plaza en Despierta tu ser interior</h2>
+    <p class="inicio">El reto empieza el <b>7 de enero</b>.<br>Ese día se abre el Día 1 y cada mañana, un audio nuevo.</p>
+    <p>Al comprar recibes al momento el acceso a tu área de alumna y el audio de bienvenida.</p>
+    <a class="boton" href="https://pay.hotmart.com/W108959748Q" target="_blank" rel="noopener">Reservar mi plaza</a>
+    <p class="seguro">Pago seguro con Hotmart · Acceso inmediato a la bienvenida</p>
+  </section>
+
+  <style>
   .lista { border: 1px solid var(--linea); padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 5vw, 2.5rem); display: grid; gap: 1.4rem; background: var(--ciruela-hondo); scroll-margin-top: 1rem; }
   .lista > .cab { display: grid; gap: 0.9rem; text-align: center; }
   .ventajas { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; font-size: 0.97rem; color: var(--crema-suave); }
@@ -226,12 +241,12 @@ p { margin: 0; }
   <section class="lista" id="lista" aria-labelledby="t-lista">
     <div class="cab">
       <p class="eti">Lista de espera</p>
-      <h2 id="t-lista">Reserva tu lugar en Despierta tu ser interior</h2>
-      <p class="precio">Precio de lanzamiento para la lista: 12 € <s>17 €</s></p>
+      <h2 id="t-lista">¿Todavía no lo tienes claro?</h2>
+      <p>Apúntate a la lista y te escribo con calma antes de que empiece el reto.</p>
     </div>
     <ul class="ventajas">
-      <li>Te aviso por correo antes que a nadie cuando abra las plazas.</li>
-      <li>Accedes al precio de lanzamiento.</li>
+      <li>Te aviso por correo antes de que empiece el reto.</li>
+      <li>Sin compromiso: decides tú, a tu ritmo.</li>
       <li>Recibes mientras tanto reflexiones y ejercicios cortos de Mujer Expansiva.</li>
     </ul>
 
@@ -272,7 +287,7 @@ p { margin: 0; }
     <div class="gracias" id="gracias" hidden>
       <p class="sello" aria-hidden="true">✦</p>
       <h3>Ya estás en la lista</h3>
-      <p>Gracias por elegirte. En cuanto abra las plazas te escribo a tu correo, antes que a nadie.</p>
+      <p>Gracias por elegirte. Antes de que empiece el reto te escribo a tu correo con todos los detalles.</p>
       <button class="enlace-texto" type="button" id="otro-correo">Apuntar otro correo</button>
     </div>
   </section>
@@ -281,7 +296,7 @@ p { margin: 0; }
     <div class="cartel-caja">
       <p class="sello" aria-hidden="true">✦</p>
       <h3 id="cartel-titulo">Ya estás en la lista<span id="cartel-coma"></span><i id="cartel-nombre"></i></h3>
-      <p>Gracias por elegirte. Cuando abra las plazas de <strong>Despierta tu ser interior</strong>, te escribiré a <strong id="cartel-email"></strong> antes que a nadie, con el precio de lanzamiento.</p>
+      <p>Gracias por elegirte. Antes de que empiece <strong>Despierta tu ser interior</strong>, te escribiré a <strong id="cartel-email"></strong> con todos los detalles.</p>
       <p class="nota">Para que mis correos no se pierdan: cuando te llegue el primero, si cae en Promociones o Spam, muévelo a tu bandeja principal.</p>
       <div class="acciones">
         <button class="boton" type="button" id="cartel-cerrar">Seguir leyendo</button>
@@ -305,18 +320,18 @@ p { margin: 0; }
   </style>
   <section class="bloque" aria-labelledby="t-faq">
     <p class="eti">Preguntas frecuentes</p>
-    <h2 id="t-faq">Antes de apuntarte</h2>
+    <h2 id="t-faq">Antes de empezar</h2>
     <div class="faq">
-      <details><summary>¿Cuándo empieza el reto?</summary><p>Las plazas se abren muy pronto. Si estás en la lista de espera, te aviso por correo antes que a nadie, con el precio de lanzamiento.</p></details>
+      <details><summary>¿Cuándo empieza el reto?</summary><p>El 7 de enero. Si reservas tu plaza en la preventa, al comprar ya tienes el audio de bienvenida, y el 7 de enero se abre el Día 1. Cada día siguiente se abre un audio nuevo.</p></details>
       <details><summary>¿Apuntarme me compromete a comprar?</summary><p>No. Estar en la lista solo significa que te aviso primero. Decides tú, a tu ritmo.</p></details>
-      <details><summary>¿Cómo recibiré los audios?</summary><p>Cuando compres, tendrás acceso a tu área de alumna. Ese mismo día se abren la bienvenida y el día 1, y cada día siguiente se abre un audio nuevo solo.</p></details>
+      <details><summary>¿Cómo recibiré los audios?</summary><p>Al comprar, Hotmart te envía un correo con el acceso a tu área de alumna. Ahí se irán abriendo los audios, uno cada día, desde el móvil o el ordenador.</p></details>
       <details><summary>¿Y si un día no puedo escucharlo?</summary><p>No pasa nada. Los audios se quedan en tu área. Retomas cuando puedas, sin castigarte. Esto no es una carrera.</p></details>
       <details><summary>¿Qué es la música binaural?</summary><p>Es un sonido que envía una frecuencia ligeramente distinta a cada oído y te acompaña a un estado de calma y presencia. Escúchalo con auriculares y nunca mientras conduces.</p></details>
       <details><summary>¿Necesito experiencia previa?</summary><p>No. El reto está pensado para empezar desde donde estás, hayas hecho terapia antes o no.</p></details>
     </div>
   </section>
 
-  <div class="centro"><a class="boton" href="#lista">Quiero mi plaza</a></div>
+  <div class="centro"><a class="boton" href="#comprar">Quiero mi plaza</a></div>
 
   <footer class="pie">
     <p class="firma">Mujer <b>EXPANSIVA</b></p>
