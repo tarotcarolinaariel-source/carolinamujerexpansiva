@@ -245,6 +245,27 @@
     .modules__grid, .resource-grid{ grid-template-columns:1fr; }
     section{ padding:64px 0; }
   }
+
+  /* ---------- FORMULARIO VALORACIÓN ---------- */
+  .valoracion-form{ text-align:left; margin-top:26px; }
+  .valoracion-form h3{ font-size:24px; margin-bottom:6px; text-align:center; }
+  .valoracion-form label{ display:block; font-size:14px; font-weight:500; margin:16px 0 6px; }
+  .valoracion-form input[type="text"],
+  .valoracion-form input[type="tel"],
+  .valoracion-form textarea{
+    width:100%; font-family:'Work Sans', sans-serif; font-size:15px; color:var(--ink);
+    background:#fff; border:1px solid var(--line); border-radius:8px; padding:13px 14px;
+  }
+  .valoracion-form textarea{ min-height:84px; resize:vertical; }
+  .valoracion-form input:focus-visible,
+  .valoracion-form textarea:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .valoracion-consent{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; line-height:1.5; margin-top:18px; }
+  .valoracion-consent input{ margin-top:3px; flex:none; }
+  .valoracion-privacy{ font-size:12.5px; line-height:1.6; opacity:.7; margin-top:12px; }
+  .valoracion-form .btn{ width:100%; text-align:center; border:none; cursor:pointer; font-family:'Work Sans', sans-serif; margin-top:20px; }
+  .valoracion-alt{ font-size:13.5px; line-height:1.6; opacity:.8; margin-top:18px; text-align:center; }
+  .valoracion-alt a{ color:var(--wine); font-weight:600; }
+  .valoracion-gracias{ font-size:16px; line-height:1.7; text-align:center; margin-top:26px; }
 </style>
 </head>
 <body>
@@ -342,8 +363,22 @@
         <li>Soporte por WhatsApp</li>
       </ul>
       <p style="font-size:15px;line-height:1.7;opacity:.85;margin:22px 0 0;">Antes de entrar, conversamos. La valoración gratuita es una conversación para conocer tu momento y ver juntas si Mujer Expansiva encaja con vos. El valor del proceso lo conversamos ahí, con el contexto completo.</p>
-      <p style="font-size:15px;line-height:1.7;opacity:.85;margin:14px 0 0;">Si ya viste cómo es el programa y querés dar ese paso, escribime <strong>EXPANSIVA</strong> por Instagram.</p>
-      <a class="btn" style="margin-top:22px;" href="https://www.instagram.com/carolinaariel.coach/">Escribime EXPANSIVA</a>
+      <form class="valoracion-form" name="valoracion-mujer-expansiva" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form-valoracion">
+        <input type="hidden" name="form-name" value="valoracion-mujer-expansiva">
+        <p hidden><label>No completar: <input name="bot-field"></label></p>
+        <h3>Pedí tu valoración gratuita</h3>
+        <label for="v-nombre">Nombre</label>
+        <input type="text" id="v-nombre" name="nombre" autocomplete="name" required>
+        <label for="v-whatsapp">WhatsApp (con prefijo de país)</label>
+        <input type="tel" id="v-whatsapp" name="whatsapp" autocomplete="tel" placeholder="+34…" required>
+        <label for="v-mensaje">¿Qué te gustaría trabajar? <span style="opacity:.65;">(opcional)</span></label>
+        <textarea id="v-mensaje" name="mensaje"></textarea>
+        <label class="valoracion-consent"><input type="checkbox" name="consentimiento" value="sí" required><span>Acepto que Carolina me contacte por WhatsApp para coordinar mi valoración gratuita</span></label>
+        <p class="valoracion-privacy">Tus datos se usan solo para ese contacto. No se comparten con nadie y podés pedir que los borre escribiéndome.</p>
+        <button class="btn" type="submit">Pedí tu valoración gratuita</button>
+      </form>
+      <p class="valoracion-gracias" id="valoracion-gracias" hidden></p>
+      <p class="valoracion-alt">¿Preferís escribirme vos? Mandame <strong>EXPANSIVA</strong> por <a href="https://www.instagram.com/carolinaariel.coach/">Instagram</a>.</p>
     </div>
   </div>
 </section>
@@ -459,5 +494,26 @@
   </p>
 </footer>
 
+
+<script>
+  (function(){
+    var form = document.getElementById('form-valoracion');
+    if(!form) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var data = new FormData(form);
+      var nombre = (data.get('nombre') || '').toString().trim().split(' ')[0];
+      var body = new URLSearchParams(data).toString();
+      fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:body })
+        .then(function(){
+          form.hidden = true;
+          var g = document.getElementById('valoracion-gracias');
+          g.textContent = 'Gracias' + (nombre ? ', ' + nombre : '') + '. Te escribo por WhatsApp para coordinar tu valoración gratuita 🤍';
+          g.hidden = false;
+        })
+        .catch(function(){ form.submit(); });
+    });
+  })();
+</script>
 </body>
 </html>
